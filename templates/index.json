@@ -1,0 +1,105 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "badge_text": "Same-day delivery available",
+        "headline": "Fresh Dosa Batter, Ready",
+        "headline_highlight": "Instantly.",
+        "subheading": "Authentic, stone-ground dosa batter made fresh every morning. Skip the overnight soaking — order before noon and get crispy dosas on your table by evening.",
+        "cta_primary_text": "Order Now",
+        "cta_primary_link": "#order",
+        "cta_secondary_text": "How it works ↓",
+        "cta_secondary_link": "#how",
+        "hero_emoji": "🫙"
+      },
+      "blocks": {
+        "stat1": { "type": "stat", "settings": { "number": "500+", "label": "Happy Families" } },
+        "stat2": { "type": "stat", "settings": { "number": "4.9★", "label": "Avg Rating" } },
+        "stat3": { "type": "stat", "settings": { "number": "2h",   "label": "Fastest Delivery" } }
+      },
+      "block_order": ["stat1", "stat2", "stat3"]
+    },
+    "trust_bar": {
+      "type": "trust-bar",
+      "blocks": {
+        "t1": { "type": "item", "settings": { "icon": "🌿", "text": "100% Natural" } },
+        "t2": { "type": "item", "settings": { "icon": "🧂", "text": "Zero Preservatives" } },
+        "t3": { "type": "item", "settings": { "icon": "⚡", "text": "Same-Day Delivery" } },
+        "t4": { "type": "item", "settings": { "icon": "🧊", "text": "Cold Chain Maintained" } },
+        "t5": { "type": "item", "settings": { "icon": "🏠", "text": "Made Fresh Daily" } }
+      },
+      "block_order": ["t1","t2","t3","t4","t5"]
+    },
+    "how_it_works": {
+      "type": "how-it-works",
+      "settings": {
+        "label": "Simple Process",
+        "title": "From Our Kitchen to Your Tawa in 4 Steps",
+        "subtitle": "No complicated steps. Just order and cook — it's that simple."
+      },
+      "blocks": {
+        "s1": { "type": "step", "settings": { "icon": "📱", "title": "Choose Your Pack",  "description": "Select from 500g to 4kg packs. Pay securely online via UPI or card." } },
+        "s2": { "type": "step", "settings": { "icon": "🫙", "title": "We Prep Fresh",     "description": "Your batter is freshly ground and packed hygienically after your order." } },
+        "s3": { "type": "step", "settings": { "icon": "🛵", "title": "Fast Delivery",     "description": "Delivered to your doorstep. Track your order live via our delivery partner." } },
+        "s4": { "type": "step", "settings": { "icon": "🥞", "title": "Cook & Enjoy!",     "description": "Pour, spread, and enjoy crispy dosas instantly. No soaking, no grinding!" } }
+      },
+      "block_order": ["s1","s2","s3","s4"]
+    },
+    "order_section": {
+      "type": "order-section",
+      "settings": {
+        "label": "Online Ordering",
+        "title": "Order Under 5kg Online",
+        "product_emoji": "🫙",
+        "product_tag": "Bestseller",
+        "product_name": "Classic Dosa Batter",
+        "product_description": "Stone-ground with premium urad dal and idli rice. Perfect fermentation, no additives. Makes 8–10 crispy dosas per litre.",
+        "sizes": "500g, 1 kg, 2 kg, 4 kg",
+        "prices": "89, 159, 299, 589",
+        "bulk_highlight": "5",
+        "bulk_description": "Perfect for restaurants, caterers, events, and institutions. Get special pricing and priority delivery for large orders.",
+        "bulk_features": "Custom quantities from 5kg to 100kg+|Volume discounts available|Priority preparation & delivery|Regular subscription possible|Invoice provided for businesses",
+        "whatsapp_number": "919999999999",
+        "whatsapp_message": "Hi! I need a bulk order of dosa batter.",
+        "email": "orders@batchbatter.com"
+      }
+    },
+    "order_tracking": {
+      "type": "order-tracking",
+      "settings": {
+        "label": "Order Tracking",
+        "title": "Live Order Tracking",
+        "subtitle": "Once your order ships, we redirect you to our delivery partner for real-time tracking.",
+        "cta_title": "Track on Delivery App",
+        "cta_description": "We use Porter / Dunzo for last-mile delivery. Click below to get live GPS tracking of your order!",
+        "cta_button_text": "Track My Order",
+        "track_note": "You'll also receive an SMS with your tracking link"
+      },
+      "blocks": {
+        "step1": { "type": "step", "settings": { "status": "done",    "icon": "✅", "title": "Order Confirmed",  "subtitle": "Paid & confirmed" } },
+        "step2": { "type": "step", "settings": { "status": "done",    "icon": "✅", "title": "Batter Prepared",  "subtitle": "Freshly ground & packed" } },
+        "step3": { "type": "step", "settings": { "status": "active",  "icon": "🛵", "title": "Out for Delivery", "subtitle": "Rider is on the way" } },
+        "step4": { "type": "step", "settings": { "status": "pending", "icon": "🏠", "title": "Delivered",        "subtitle": "Expected soon" } }
+      },
+      "block_order": ["step1","step2","step3","step4"]
+    },
+    "featured_blog": {
+      "type": "featured-blog",
+      "settings": {
+        "label": "Blog",
+        "title": "Tips, Recipes & Stories",
+        "subtitle": "Helping you make the perfect dosa every time. SEO-rich content to help customers find us.",
+        "post_count": 3,
+        "fallback_emojis": "🥞,🌿,🧑‍🍳"
+      },
+      "blocks": {
+        "p1": { "type": "placeholder_post", "settings": { "emoji": "🥞", "tag": "Recipe", "title": "5 Types of Dosa You Can Make With Our Batter",        "excerpt": "From masala to set dosa, discover every variety you can whip up in minutes.",    "date": "Feb 2025", "read_time": "4 min read" } },
+        "p2": { "type": "placeholder_post", "settings": { "emoji": "🌿", "tag": "Health", "title": "Why Fermented Batter Is Better Than Instant Mix",      "excerpt": "The science of fermentation and why it makes your dosas more nutritious.",     "date": "Jan 2025", "read_time": "6 min read" } },
+        "p3": { "type": "placeholder_post", "settings": { "emoji": "🧑‍🍳", "tag": "Tips","title": "How to Store Dosa Batter and Keep It Fresh for Days",  "excerpt": "Refrigeration tips, fermentation tricks, and how to revive cold batter.",     "date": "Jan 2025", "read_time": "3 min read" } }
+      },
+      "block_order": ["p1","p2","p3"]
+    }
+  },
+  "order": ["hero", "trust_bar", "how_it_works", "order_section", "order_tracking", "featured_blog"]
+}

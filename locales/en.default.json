@@ -1,0 +1,32 @@
+{
+  "general": {
+    "cart": {
+      "title": "Your Cart",
+      "empty": "Your cart is empty",
+      "add": "Add to Cart",
+      "checkout": "Proceed to Checkout",
+      "subtotal": "Subtotal"
+    },
+    "navigation": {
+      "home": "Home",
+      "order": "Order",
+      "bulk": "Bulk Orders",
+      "track": "Track Order",
+      "blog": "Blog",
+      "about": "About"
+    }
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Add to Cart",
+      "sold_out": "Sold Out",
+      "unavailable": "Unavailable"
+    }
+  },
+  "blogs": {
+    "article": {
+      "read_more": "Read more →",
+      "view_all": "View All Articles"
+    }
+  }
+}

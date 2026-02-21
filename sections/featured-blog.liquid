@@ -1,0 +1,109 @@
+<section class="blog-section section-pad" id="blog">
+  <div class="container">
+    <span class="section-label">{{ section.settings.label }}</span>
+    <h2 class="section-title">{{ section.settings.title }}</h2>
+    <p class="section-sub">{{ section.settings.subtitle }}</p>
+
+    <div class="blog-grid grid-3">
+
+      {% assign blog_handle = section.settings.blog | handle %}
+      {% assign featured_blog = blogs[blog_handle] %}
+
+      {% if featured_blog.articles.size > 0 %}
+        {% for article in featured_blog.articles limit: section.settings.post_count %}
+          <article class="blog-card">
+            <div class="blog-img blog-img-{{ forloop.index }}">
+              {% if article.image %}
+                <img src="{{ article.image | img_url: '400x' }}" alt="{{ article.image.alt }}" style="width:100%;height:100%;object-fit:cover;">
+              {% else %}
+                {{ section.settings.fallback_emojis | split: ',' | map: 'strip' | index: forloop.index0 | default: '🍽️' }}
+              {% endif %}
+            </div>
+            <div class="blog-body">
+              {% if article.tags.size > 0 %}
+                <div class="blog-tag">{{ article.tags | first }}</div>
+              {% endif %}
+              <h3>
+                <a href="{{ article.url }}" style="color:inherit;">
+                  {{ article.title }}
+                </a>
+              </h3>
+              <p>{{ article.excerpt_or_content | strip_html | truncate: 100 }}</p>
+              <div class="blog-meta">
+                <span>📅 {{ article.published_at | date: '%b %Y' }}</span>
+                <span>⏱ {{ article.content | strip_html | split: ' ' | size | divided_by: 200 | plus: 1 }} min read</span>
+              </div>
+              <a href="{{ article.url }}" class="blog-read-more">Read more →</a>
+            </div>
+          </article>
+        {% endfor %}
+
+      {% else %}
+        <!-- Placeholder cards shown when no articles exist yet -->
+        {% for block in section.blocks %}
+          {% if block.type == 'placeholder_post' %}
+            <article class="blog-card" {{ block.shopify_attributes }}>
+              <div class="blog-img blog-img-{{ forloop.index }}">
+                {{ block.settings.emoji }}
+              </div>
+              <div class="blog-body">
+                <div class="blog-tag">{{ block.settings.tag }}</div>
+                <h3>{{ block.settings.title }}</h3>
+                <p>{{ block.settings.excerpt }}</p>
+                <div class="blog-meta">
+                  <span>📅 {{ block.settings.date }}</span>
+                  <span>⏱ {{ block.settings.read_time }}</span>
+                </div>
+                <a href="/blogs/news" class="blog-read-more">Read more →</a>
+              </div>
+            </article>
+          {% endif %}
+        {% endfor %}
+      {% endif %}
+
+    </div>
+
+    <div style="text-align:center;margin-top:3rem;">
+      <a href="/blogs/news" class="btn btn-dark">View All Articles →</a>
+    </div>
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Featured Blog Posts",
+  "settings": [
+    { "type": "text",     "id": "label",          "label": "Section Label",         "default": "Blog" },
+    { "type": "text",     "id": "title",          "label": "Title",                 "default": "Tips, Recipes & Stories" },
+    { "type": "textarea", "id": "subtitle",       "label": "Subtitle",              "default": "Helping you make the perfect dosa every time." },
+    { "type": "blog",     "id": "blog",           "label": "Blog" },
+    { "type": "range",    "id": "post_count",     "label": "Number of Posts",       "min": 1, "max": 6, "step": 1, "default": 3 },
+    { "type": "text",     "id": "fallback_emojis","label": "Fallback Emojis (comma separated)", "default": "🥞,🌿,🧑‍🍳" }
+  ],
+  "blocks": [
+    {
+      "type": "placeholder_post",
+      "name": "Placeholder Post",
+      "settings": [
+        { "type": "text",     "id": "emoji",     "label": "Emoji",      "default": "🥞" },
+        { "type": "text",     "id": "tag",       "label": "Tag",        "default": "Recipe" },
+        { "type": "text",     "id": "title",     "label": "Title",      "default": "5 Types of Dosa You Can Make" },
+        { "type": "textarea", "id": "excerpt",   "label": "Excerpt",    "default": "From masala to set dosa, discover every variety." },
+        { "type": "text",     "id": "date",      "label": "Date",       "default": "Feb 2025" },
+        { "type": "text",     "id": "read_time", "label": "Read Time",  "default": "4 min read" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured Blog Posts",
+      "blocks": [
+        { "type": "placeholder_post", "settings": { "emoji": "🥞", "tag": "Recipe",  "title": "5 Types of Dosa You Can Make With Our Batter",           "excerpt": "From masala to set dosa, discover every variety you can whip up in minutes.",      "date": "Feb 2025", "read_time": "4 min read" } },
+        { "type": "placeholder_post", "settings": { "emoji": "🌿", "tag": "Health",  "title": "Why Fermented Batter Is Better Than Instant Mix",        "excerpt": "The science of fermentation and why it makes your dosas more nutritious.",       "date": "Jan 2025", "read_time": "6 min read" } },
+        { "type": "placeholder_post", "settings": { "emoji": "🧑‍🍳", "tag": "Tips", "title": "How to Store Dosa Batter and Keep It Fresh for Days",    "excerpt": "Refrigeration tips, fermentation tricks, and how to revive cold batter.",       "date": "Jan 2025", "read_time": "3 min read" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

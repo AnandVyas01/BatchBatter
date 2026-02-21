@@ -1,0 +1,16 @@
+{
+  "current": {
+    "color_primary": "#C0420A",
+    "color_accent": "#E8A020",
+    "color_background": "#FDF6E8",
+    "color_text": "#3B2F1A",
+    "store_phone": "+91 99999 99999",
+    "store_email": "hello@batchbatter.com",
+    "whatsapp_number": "919999999999",
+    "meta_title": "BatchBatter – Fresh Dosa Batter Delivered Same Day",
+    "meta_description": "Order fresh, stone-ground dosa batter online. No preservatives, same-day delivery. Perfect crispy dosas every time. Order now!",
+    "tracking_url": "https://porter.in/track",
+    "free_delivery_threshold": "299",
+    "delivery_charge": "30"
+  }
+}

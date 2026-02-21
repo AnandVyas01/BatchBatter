@@ -1,0 +1,32 @@
+<div class="cart-overlay"></div>
+
+<div class="cart-drawer">
+  <div class="cart-header">
+    <h3>Your Cart 🛒</h3>
+    <button class="cart-close" aria-label="Close cart">✕</button>
+  </div>
+
+  <div class="cart-body">
+    <div class="cart-empty">
+      <div class="cart-empty-icon">🛒</div>
+      <p>Your cart is empty</p>
+      <p style="font-size:0.85rem;margin-top:0.4rem;color:var(--muted)">Add some fresh batter!</p>
+    </div>
+  </div>
+
+  <div class="cart-footer" style="display:none;">
+    <div class="cart-subtotal">
+      <span>Subtotal</span>
+      <span>₹0</span>
+    </div>
+    <button class="cart-checkout">Proceed to Checkout →</button>
+    <p class="cart-delivery-note">🚚 Free delivery on orders above ₹299</p>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Cart Drawer",
+  "settings": []
+}
+{% endschema %}

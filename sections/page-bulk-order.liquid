@@ -1,0 +1,134 @@
+<!-- Page Hero -->
+<div class="page-hero">
+  <h1>Bulk Orders (5kg+)</h1>
+  <p>For restaurants, caterers, events & institutions. Fill the form and we'll get back to you within 2 hours.</p>
+</div>
+
+<section class="contact-section section-pad">
+  <div class="container">
+    <div class="contact-grid grid-2" style="align-items:start;">
+
+      <!-- Contact Form -->
+      <div class="contact-form-wrap">
+        <h2 style="font-size:1.6rem;margin-bottom:0.4rem;">Get a Custom Quote</h2>
+        <p style="color:var(--muted);margin-bottom:1.8rem;font-size:0.95rem;">Tell us your requirement and we'll respond on WhatsApp or Email.</p>
+
+        <form class="contact-form" action="#" method="POST">
+
+          <div class="form-group">
+            <label class="form-label" for="name">Your Name *</label>
+            <input class="form-input" type="text" id="name" name="name" placeholder="e.g. Ramesh Kumar" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="phone">WhatsApp Number *</label>
+            <input class="form-input" type="tel" id="phone" name="phone" placeholder="+91 98765 43210" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="email">Email Address</label>
+            <input class="form-input" type="email" id="email" name="email" placeholder="you@example.com">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="quantity">Quantity Required (kg) *</label>
+            <select class="form-select" id="quantity" name="quantity" required>
+              <option value="">-- Select quantity --</option>
+              <option value="5-10 kg">5 – 10 kg</option>
+              <option value="10-25 kg">10 – 25 kg</option>
+              <option value="25-50 kg">25 – 50 kg</option>
+              <option value="50-100 kg">50 – 100 kg</option>
+              <option value="100kg+">100 kg+</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="frequency">How often do you need it?</label>
+            <select class="form-select" id="frequency" name="frequency">
+              <option value="">-- Select frequency --</option>
+              <option value="One-time order">One-time order</option>
+              <option value="Daily">Daily</option>
+              <option value="Weekly">Weekly</option>
+              <option value="Monthly">Monthly</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="message">Additional Details</label>
+            <textarea class="form-textarea" id="message" name="message" placeholder="Tell us about your business, delivery address, any specific requirements..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">
+            💬 Send via WhatsApp
+          </button>
+
+          <p style="text-align:center;font-size:0.82rem;color:var(--muted);margin-top:0.8rem;">
+            Or email us at
+            <a href="mailto:orders@batchbatter.com" style="color:var(--rust);font-weight:600;">orders@batchbatter.com</a>
+          </p>
+
+        </form>
+      </div>
+
+      <!-- Contact Info Card -->
+      <div class="contact-info-card">
+        <h3>Why Order Bulk?</h3>
+        <p>We cater to restaurants, tiffin services, cloud kitchens, event caterers, and institutions across the city.</p>
+
+        <div class="contact-method">
+          <div class="contact-method-icon">💬</div>
+          <div>
+            <h4>WhatsApp (Fastest)</h4>
+            <p>Response within 30 minutes<br>Available 7AM – 9PM daily</p>
+          </div>
+        </div>
+
+        <div class="contact-method">
+          <div class="contact-method-icon">📧</div>
+          <div>
+            <h4>Email</h4>
+            <p>orders@batchbatter.com<br>Response within 2 hours</p>
+          </div>
+        </div>
+
+        <div class="contact-method">
+          <div class="contact-method-icon">📦</div>
+          <div>
+            <h4>Minimum Bulk Order</h4>
+            <p>5 kg and above<br>Custom packaging available</p>
+          </div>
+        </div>
+
+        <div class="contact-method">
+          <div class="contact-method-icon">💰</div>
+          <div>
+            <h4>Pricing</h4>
+            <p>Volume discounts on 10kg+<br>Special rates for regular orders</p>
+          </div>
+        </div>
+
+        <div style="margin-top:0.5rem;">
+          <p style="color:rgba(255,255,255,0.5);font-size:0.85rem;margin-bottom:1rem;">For regular orders, we also offer:</p>
+          <div style="display:flex;flex-direction:column;gap:0.5rem;">
+            <div style="color:rgba(255,255,255,0.75);font-size:0.88rem;">✓ Weekly subscription delivery</div>
+            <div style="color:rgba(255,255,255,0.75);font-size:0.88rem;">✓ Custom packaging with your brand</div>
+            <div style="color:rgba(255,255,255,0.75);font-size:0.88rem;">✓ GST invoice provided</div>
+            <div style="color:rgba(255,255,255,0.75);font-size:0.88rem;">✓ Same-day bulk delivery available</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Bulk Order Page",
+  "settings": [
+    { "type": "text", "id": "whatsapp_number", "label": "WhatsApp Number", "default": "919999999999" },
+    { "type": "text", "id": "email",            "label": "Email",           "default": "orders@batchbatter.com" }
+  ],
+  "presets": [{ "name": "Bulk Order Page" }]
+}
+{% endschema %}

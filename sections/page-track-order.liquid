@@ -1,0 +1,79 @@
+<div class="page-hero">
+  <h1>Track Your Order</h1>
+  <p>Enter your order number to get live delivery tracking via our delivery partner.</p>
+</div>
+
+<section class="tracking-section section-pad">
+  <div class="container" style="max-width:600px;">
+
+    <div style="background:white;border-radius:24px;padding:2.5rem;box-shadow:0 4px 40px rgba(0,0,0,0.08);text-align:center;">
+
+      <div style="font-size:3.5rem;margin-bottom:1rem;">🗺️</div>
+      <h2 style="font-size:1.6rem;margin-bottom:0.5rem;">Enter Order Number</h2>
+      <p style="color:var(--muted);margin-bottom:2rem;font-size:0.95rem;">
+        Find your order number in the confirmation email or SMS we sent you.
+      </p>
+
+      <form id="track-form" style="display:flex;flex-direction:column;gap:1rem;">
+        <input
+          class="form-input"
+          type="text"
+          id="order-number-input"
+          placeholder="e.g. #BB1234"
+          style="text-align:center;font-size:1.1rem;padding:1rem;"
+        >
+        <button type="submit" class="btn btn-primary" style="justify-content:center;">
+          🔍 Track My Order
+        </button>
+      </form>
+
+      <div id="track-result" style="display:none;margin-top:2rem;"></div>
+
+      <div style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--border);">
+        <p style="font-size:0.85rem;color:var(--muted);">
+          Need help? Contact us on
+          <a href="https://wa.me/919999999999" style="color:var(--rust);font-weight:600;">WhatsApp</a>
+          or call us at <strong>+91 99999 99999</strong>
+        </p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<script>
+document.getElementById('track-form').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const orderNum = document.getElementById('order-number-input').value.trim();
+  if (!orderNum) return;
+
+  const resultDiv = document.getElementById('track-result');
+  // In production: redirect to actual delivery partner tracking URL
+  // Replace this URL with your Porter/Dunzo/Shadowfax tracking base URL
+  const trackingBase = 'https://porter.in/track'; // ← change this
+  const trackingUrl  = trackingBase + '?order=' + encodeURIComponent(orderNum);
+
+  resultDiv.style.display = 'block';
+  resultDiv.innerHTML = `
+    <div style="background:var(--light-green);border-radius:16px;padding:1.5rem;">
+      <p style="color:var(--green);font-weight:700;font-size:1rem;margin-bottom:0.5rem;">✅ Order Found!</p>
+      <p style="font-size:0.9rem;color:var(--text);margin-bottom:1rem;">
+        Redirecting you to live tracking for order <strong>${orderNum}</strong>
+      </p>
+      <a href="${trackingUrl}" target="_blank" class="btn btn-primary" style="display:inline-flex;">
+        🗺️ Open Live Tracking →
+      </a>
+    </div>
+  `;
+});
+</script>
+
+{% schema %}
+{
+  "name": "Track Order Page",
+  "settings": [
+    { "type": "text", "id": "tracking_base_url", "label": "Delivery Partner Tracking Base URL", "default": "https://porter.in/track" }
+  ],
+  "presets": [{ "name": "Track Order Page" }]
+}
+{% endschema %}

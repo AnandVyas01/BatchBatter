@@ -1,0 +1,103 @@
+<section class="tracking-section section-pad" id="track">
+  <div class="container">
+    <span class="section-label">{{ section.settings.label }}</span>
+    <h2 class="section-title">{{ section.settings.title }}</h2>
+    <p class="section-sub">{{ section.settings.subtitle }}</p>
+
+    <div class="track-card">
+
+      <!-- Steps -->
+      <div class="track-steps">
+        {% for block in section.blocks %}
+          <div class="track-step" {{ block.shopify_attributes }}>
+            <div class="track-dot {{ block.settings.status }}">{{ block.settings.icon }}</div>
+            <div class="track-info">
+              <h4>{{ block.settings.title }}</h4>
+              <p>{{ block.settings.subtitle }}</p>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+
+      <!-- CTA -->
+      <div class="track-action">
+        <h3>{{ section.settings.cta_title }}</h3>
+        <p>{{ section.settings.cta_description }}</p>
+
+        <a
+          href="{{ section.settings.tracking_url }}"
+          class="btn-track"
+          target="_blank"
+          rel="noopener"
+          id="track-order-btn"
+        >
+          🗺️ {{ section.settings.cta_button_text }}
+        </a>
+
+        <p class="track-note">{{ section.settings.track_note }}</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<script>
+  // Append order ID to tracking URL if present in URL params
+  document.addEventListener('DOMContentLoaded', () => {
+    const params = new URLSearchParams(window.location.search);
+    const orderId = params.get('order_id') || params.get('order');
+    const btn = document.getElementById('track-order-btn');
+    if (btn && orderId) {
+      btn.href = btn.href + '?order=' + orderId;
+    }
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Order Tracking",
+  "settings": [
+    { "type": "text",     "id": "label",            "label": "Section Label",    "default": "Order Tracking" },
+    { "type": "text",     "id": "title",            "label": "Title",            "default": "Live Order Tracking" },
+    { "type": "textarea", "id": "subtitle",         "label": "Subtitle",         "default": "Once your order ships, we redirect you to our delivery partner for real-time tracking." },
+    { "type": "text",     "id": "cta_title",        "label": "CTA Heading",      "default": "Track on Delivery App" },
+    { "type": "textarea", "id": "cta_description",  "label": "CTA Description",  "default": "We use Porter / Dunzo for last-mile delivery. Click below to get live GPS tracking of your order!" },
+    { "type": "text",     "id": "cta_button_text",  "label": "Button Text",      "default": "Track My Order" },
+    { "type": "url",      "id": "tracking_url",     "label": "Delivery Partner Tracking URL", "info": "Paste your Porter/Dunzo/Shadowfax base tracking URL here" },
+    { "type": "text",     "id": "track_note",       "label": "Note Below Button","default": "You'll also receive an SMS with your tracking link" }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Tracking Step",
+      "settings": [
+        {
+          "type": "select",
+          "id": "status",
+          "label": "Status",
+          "options": [
+            { "value": "done",    "label": "Done ✅" },
+            { "value": "active",  "label": "Active (current)" },
+            { "value": "pending", "label": "Pending" }
+          ],
+          "default": "pending"
+        },
+        { "type": "text", "id": "icon",     "label": "Emoji Icon", "default": "📦" },
+        { "type": "text", "id": "title",    "label": "Step Title", "default": "Order Confirmed" },
+        { "type": "text", "id": "subtitle", "label": "Subtitle",   "default": "Paid & confirmed" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Order Tracking",
+      "blocks": [
+        { "type": "step", "settings": { "status": "done",    "icon": "✅", "title": "Order Confirmed",   "subtitle": "Paid & confirmed" } },
+        { "type": "step", "settings": { "status": "done",    "icon": "✅", "title": "Batter Prepared",   "subtitle": "Freshly ground & packed" } },
+        { "type": "step", "settings": { "status": "active",  "icon": "🛵", "title": "Out for Delivery",  "subtitle": "Rider is on the way" } },
+        { "type": "step", "settings": { "status": "pending", "icon": "🏠", "title": "Delivered",         "subtitle": "Expected soon" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

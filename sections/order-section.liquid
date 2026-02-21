@@ -1,0 +1,116 @@
+<section class="order-section section-pad" id="order">
+  <div class="container">
+    <span class="section-label">{{ section.settings.label }}</span>
+    <h2 class="section-title">{{ section.settings.title }}</h2>
+
+    <div class="order-grid grid-2" style="margin-top:2.5rem; align-items:start;">
+
+      <!-- ── Product Card ── -->
+      <div class="product-card">
+        <div class="product-img-wrap">
+          {% if section.settings.product_emoji != blank %}
+            {{ section.settings.product_emoji }}
+          {% else %}
+            🫙
+          {% endif %}
+          {% if section.settings.product_tag != blank %}
+            <span class="product-tag">{{ section.settings.product_tag }}</span>
+          {% endif %}
+        </div>
+
+        <div class="product-body">
+          <h3>{{ section.settings.product_name }}</h3>
+          <p class="product-desc">{{ section.settings.product_description }}</p>
+
+          <p class="size-label">Select size:</p>
+          <div class="size-options">
+            {% assign sizes = section.settings.sizes | split: ',' %}
+            {% assign prices = section.settings.prices | split: ',' %}
+            {% for size in sizes %}
+              {% assign size_clean = size | strip %}
+              {% assign price_clean = prices[forloop.index0] | strip %}
+              <button
+                class="size-btn {% if forloop.first %}active{% endif %}"
+                data-price="{{ price_clean }}"
+              >
+                {{ size_clean }}
+              </button>
+            {% endfor %}
+          </div>
+
+          <div class="price-row">
+            <div class="product-price">
+              ₹{{ prices | split: ',' | first | strip }}
+            </div>
+            <button class="add-to-cart">Add to Cart 🛒</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Bulk Order Card ── -->
+      <div class="bulk-card" id="bulk">
+        <span class="bulk-badge">📦 BULK ORDERS</span>
+
+        <h3>
+          Need More Than<br>
+          <span>{{ section.settings.bulk_highlight }} Kilograms?</span>
+        </h3>
+
+        <p>{{ section.settings.bulk_description }}</p>
+
+        <div class="bulk-features">
+          {% assign features = section.settings.bulk_features | split: '|' %}
+          {% for feature in features %}
+            <div class="bulk-feat">{{ feature | strip }}</div>
+          {% endfor %}
+        </div>
+
+        <div class="bulk-cta">
+          <a
+            href="https://wa.me/{{ section.settings.whatsapp_number }}?text={{ section.settings.whatsapp_message | url_encode }}"
+            class="btn btn-whatsapp"
+            target="_blank"
+            rel="noopener"
+          >
+            💬 WhatsApp Us
+          </a>
+          <a
+            href="mailto:{{ section.settings.email }}"
+            class="btn btn-outline-white"
+          >
+            📧 Email Us
+          </a>
+        </div>
+
+        <p style="color:rgba(255,255,255,0.4);font-size:0.78rem;">
+          Or visit our <a href="/pages/bulk-order" style="color:var(--saffron);text-decoration:underline;">Bulk Order page</a> to fill a form
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Order Section",
+  "settings": [
+    { "type": "text",     "id": "label",               "label": "Section Label",        "default": "Online Ordering" },
+    { "type": "text",     "id": "title",               "label": "Title",                "default": "Order Under 5kg Online" },
+    { "type": "text",     "id": "product_emoji",        "label": "Product Emoji",        "default": "🫙" },
+    { "type": "text",     "id": "product_tag",          "label": "Product Tag",          "default": "Bestseller" },
+    { "type": "text",     "id": "product_name",         "label": "Product Name",         "default": "Classic Dosa Batter" },
+    { "type": "textarea", "id": "product_description",  "label": "Product Description",  "default": "Stone-ground with premium urad dal and idli rice. Perfect fermentation, no additives. Makes 8–10 crispy dosas per litre." },
+    { "type": "text",     "id": "sizes",                "label": "Sizes (comma separated)", "default": "500g, 1 kg, 2 kg, 4 kg" },
+    { "type": "text",     "id": "prices",               "label": "Prices (comma separated, same order)", "default": "89, 159, 299, 589" },
+    { "type": "header",   "content": "Bulk Order Card" },
+    { "type": "text",     "id": "bulk_highlight",       "label": "KG Highlight Number",  "default": "5" },
+    { "type": "textarea", "id": "bulk_description",     "label": "Bulk Description",     "default": "Perfect for restaurants, caterers, events, and institutions. Get special pricing and priority delivery for large orders." },
+    { "type": "textarea", "id": "bulk_features",        "label": "Bulk Features (pipe | separated)", "default": "Custom quantities from 5kg to 100kg+|Volume discounts available|Priority preparation & delivery|Regular subscription possible|Invoice provided for businesses" },
+    { "type": "text",     "id": "whatsapp_number",      "label": "WhatsApp Number (with country code, no +)", "default": "919999999999" },
+    { "type": "text",     "id": "whatsapp_message",     "label": "WhatsApp Pre-filled Message", "default": "Hi! I need a bulk order of dosa batter." },
+    { "type": "text",     "id": "email",                "label": "Contact Email",        "default": "orders@batchbatter.com" }
+  ],
+  "presets": [{ "name": "Order Section" }]
+}
+{% endschema %}

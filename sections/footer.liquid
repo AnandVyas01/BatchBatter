@@ -1,0 +1,68 @@
+<footer class="site-footer">
+  <div class="footer-grid">
+
+    <div class="footer-brand">
+      <div class="footer-brand-logo">Batch<span>Batter</span></div>
+      <p>{{ section.settings.tagline }}</p>
+      <div class="footer-social">
+        {% if section.settings.instagram != blank %}
+          <a href="{{ section.settings.instagram }}" target="_blank" rel="noopener" aria-label="Instagram">📸</a>
+        {% endif %}
+        {% if section.settings.facebook != blank %}
+          <a href="{{ section.settings.facebook }}" target="_blank" rel="noopener" aria-label="Facebook">👍</a>
+        {% endif %}
+        {% if section.settings.whatsapp != blank %}
+          <a href="https://wa.me/{{ section.settings.whatsapp }}" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Order</h4>
+      <a href="/collections/all">Order Online</a>
+      <a href="/pages/bulk-order">Bulk Orders</a>
+      <a href="/pages/track-order">Track My Order</a>
+      <a href="/pages/delivery-info">Delivery Info</a>
+    </div>
+
+    <div class="footer-col">
+      <h4>Learn</h4>
+      <a href="/blogs/news">Blog</a>
+      <a href="/blogs/news/tagged/recipe">Recipes</a>
+      <a href="/pages/our-process">Our Process</a>
+      <a href="/pages/faq">FAQ</a>
+    </div>
+
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <a href="https://wa.me/{{ section.settings.whatsapp }}" target="_blank">WhatsApp Us</a>
+      <a href="mailto:{{ section.settings.email }}">Email Us</a>
+      <a href="/pages/about">About Us</a>
+      <a href="/pages/contact">Contact Page</a>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <span>© {{ 'now' | date: '%Y' }} {{ shop.name }}. All rights reserved.</span>
+    <span>
+      <a href="/policies/privacy-policy">Privacy Policy</a> ·
+      <a href="/policies/terms-of-service">Terms</a> ·
+      <a href="/policies/refund-policy">Refund Policy</a>
+    </span>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    { "type": "textarea", "id": "tagline",   "label": "Brand Tagline",     "default": "Fresh, authentic dosa batter delivered to your door. Made every morning, for your mornings." },
+    { "type": "text",     "id": "instagram", "label": "Instagram URL" },
+    { "type": "text",     "id": "facebook",  "label": "Facebook URL" },
+    { "type": "text",     "id": "whatsapp",  "label": "WhatsApp Number (with country code, no +)", "default": "919999999999" },
+    { "type": "text",     "id": "email",     "label": "Contact Email",     "default": "hello@batchbatter.com" }
+  ],
+  "presets": [{ "name": "Footer" }]
+}
+{% endschema %}

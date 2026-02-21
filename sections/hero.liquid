@@ -1,0 +1,128 @@
+<section class="hero-section" id="home">
+
+  <div class="hero-left">
+    <div class="hero-badge">
+      <span class="hero-badge-dot"></span>
+      {{ section.settings.badge_text }}
+    </div>
+
+    <h1 class="hero-title">
+      {{ section.settings.headline }}
+      <em>{{ section.settings.headline_highlight }}</em>
+    </h1>
+
+    <p class="hero-desc">{{ section.settings.subheading }}</p>
+
+    <div class="hero-btns">
+      <a href="{{ section.settings.cta_primary_link }}" class="btn btn-primary">
+        🛒 {{ section.settings.cta_primary_text }}
+      </a>
+      <a href="{{ section.settings.cta_secondary_link }}" class="btn btn-secondary">
+        {{ section.settings.cta_secondary_text }}
+      </a>
+    </div>
+
+    <div class="hero-stats">
+      {% for block in section.blocks %}
+        {% if block.type == 'stat' %}
+          <div class="stat">
+            <div class="stat-num">{{ block.settings.number }}</div>
+            <div class="stat-label">{{ block.settings.label }}</div>
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="hero-plate animate-float">
+      {% if section.settings.hero_emoji != blank %}
+        {{ section.settings.hero_emoji }}
+      {% else %}
+        🫙
+      {% endif %}
+      <div class="hero-plate-badge">✨ No Preservatives</div>
+    </div>
+  </div>
+
+</section>
+
+{% schema %}
+{
+  "name": "Hero Section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "badge_text",
+      "label": "Badge Text",
+      "default": "Same-day delivery available"
+    },
+    {
+      "type": "text",
+      "id": "headline",
+      "label": "Headline",
+      "default": "Fresh Dosa Batter, Ready"
+    },
+    {
+      "type": "text",
+      "id": "headline_highlight",
+      "label": "Highlighted Word",
+      "default": "Instantly."
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Authentic, stone-ground dosa batter made fresh every morning. Skip the overnight soaking — order before noon and get crispy dosas on your table by evening."
+    },
+    {
+      "type": "text",
+      "id": "cta_primary_text",
+      "label": "Primary Button Text",
+      "default": "Order Now"
+    },
+    {
+      "type": "url",
+      "id": "cta_primary_link",
+      "label": "Primary Button Link"
+    },
+    {
+      "type": "text",
+      "id": "cta_secondary_text",
+      "label": "Secondary Button Text",
+      "default": "How it works ↓"
+    },
+    {
+      "type": "url",
+      "id": "cta_secondary_link",
+      "label": "Secondary Button Link"
+    },
+    {
+      "type": "text",
+      "id": "hero_emoji",
+      "label": "Hero Emoji",
+      "default": "🫙"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "stat",
+      "name": "Stat",
+      "settings": [
+        { "type": "text", "id": "number", "label": "Number", "default": "500+" },
+        { "type": "text", "id": "label",  "label": "Label",  "default": "Happy Families" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero Section",
+      "blocks": [
+        { "type": "stat", "settings": { "number": "500+", "label": "Happy Families" } },
+        { "type": "stat", "settings": { "number": "4.9★", "label": "Avg Rating" } },
+        { "type": "stat", "settings": { "number": "2h",   "label": "Fastest Delivery" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

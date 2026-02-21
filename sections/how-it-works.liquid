@@ -1,0 +1,51 @@
+<section class="how-section section-pad" id="how">
+  <div class="container">
+    <span class="section-label">{{ section.settings.label }}</span>
+    <h2 class="section-title">{{ section.settings.title }}</h2>
+    <p class="section-sub">{{ section.settings.subtitle }}</p>
+
+    <div class="how-grid grid-4">
+      {% for block in section.blocks %}
+        <div class="how-card" {{ block.shopify_attributes }}>
+          <div class="how-num">{{ forloop.index }}</div>
+          <div class="how-icon">{{ block.settings.icon }}</div>
+          <h3>{{ block.settings.title }}</h3>
+          <p>{{ block.settings.description }}</p>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "How It Works",
+  "settings": [
+    { "type": "text", "id": "label",    "label": "Section Label", "default": "Simple Process" },
+    { "type": "text", "id": "title",    "label": "Title",         "default": "From Our Kitchen to Your Tawa in 4 Steps" },
+    { "type": "text", "id": "subtitle", "label": "Subtitle",      "default": "No complicated steps. Just order and cook — it's that simple." }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step",
+      "settings": [
+        { "type": "text", "id": "icon",        "label": "Emoji Icon",   "default": "📱" },
+        { "type": "text", "id": "title",       "label": "Step Title",   "default": "Choose Your Pack" },
+        { "type": "textarea", "id": "description", "label": "Description", "default": "Select from 500g to 4.5kg packs. Pay securely online." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "How It Works",
+      "blocks": [
+        { "type": "step", "settings": { "icon": "📱", "title": "Choose Your Pack",   "description": "Select from 500g to 4kg packs. Pay securely online via UPI or card." } },
+        { "type": "step", "settings": { "icon": "🫙", "title": "We Prep Fresh",      "description": "Your batter is freshly ground and packed hygienically after your order." } },
+        { "type": "step", "settings": { "icon": "🛵", "title": "Fast Delivery",      "description": "Delivered to your doorstep. Track your order live via our delivery partner." } },
+        { "type": "step", "settings": { "icon": "🥞", "title": "Cook & Enjoy!",      "description": "Pour, spread, and enjoy crispy dosas instantly. No soaking, no grinding!" } }
+      ]
+    }
+  ]
+}
+{% endschema %}
